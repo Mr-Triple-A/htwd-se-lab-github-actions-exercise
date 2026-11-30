@@ -1,0 +1,38 @@
+# This workflow will test a Python project
+# See also: https://docs.github.com/en/actions/tutorials/build-and-test-code/python
+
+name: Unit tests with Python
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'example-python/**'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'example-python/**'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+    # step 1 - clone project
+    - name: Checkout the repository
+      uses: actions/checkout@v7
+
+    # step 2 - provide python
+    - name: Set up Python
+      uses: actions/setup-python@v7
+      with:
+        python-version: '3.x'
+
+    # step 3 - install project
+    - name: Install Python project
+      working-directory: example-python
+      run: python3 -m pip install -e .
+
+    # step 4 - run tests
+    - name: Test with Python
+      working-directory: example-python
+      run: python3 -m unittest discover -s tests
