@@ -40,8 +40,11 @@ class Town:
     def __str__(self):
         """Returns a human-readable string of the object."""
 
-        # FIX: Add pluralization and handle zero residents.
-        return f"{self.name} has {self.residents} residents."
+        return (
+            f"{self.name} has "
+            f"{self.residents if self.residents > 0 else 'no'} "
+            f"resident{'' if self.residents == 1 else 's'}."
+        )
 
     def __repr__(self):
         """Returns a string representation of the object."""
