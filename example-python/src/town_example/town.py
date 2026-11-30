@@ -6,6 +6,7 @@ class Town:
     :param int residents: The number of residents in the town.
     """
 
+    #test kommentar to activate the workflows for python
     def __init__(self, name, residents):
         self.name = name
         self.residents = residents
